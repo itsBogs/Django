@@ -1,0 +1,11 @@
+{% extends 'students/base.html' %}
+{% block title %}Delete course | PSU Student Management{% endblock %}
+{% block breadcrumb %}Delete course{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <p class="eyebrow">Academic programs</p>
+    <h1>Delete course</h1>
+    {% if error %}<p class="form-intro" role="alert" style="color:#b84040">{{ error }}</p>{% else %}<p class="form-intro">Are you sure you want to delete <strong>{{ course.name }}</strong>?{% if student_count %} {{ student_count }} student{{ student_count|pluralize }} currently use this course, so deletion will be blocked until they are reassigned.{% else %} No students are currently assigned to this course.{% endif %}</p>{% endif %}
+    {% if not student_count %}<form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-primary" type="submit" style="background:#b84040;box-shadow:none">Delete course</button><a class="button button-light" href="{% url 'course_list' %}">Cancel</a></div></form>{% else %}<div class="form-actions"><a class="button button-light" href="{% url 'course_list' %}">Back to courses</a></div>{% endif %}
+</section>
+{% endblock %}

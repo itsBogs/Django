@@ -3,5 +3,5 @@
 {% block title %}{{ page_title }} | PSU Student Management{% endblock %}
 {% block breadcrumb %}{{ page_title }}{% endblock %}
 {% block content %}
-<section class="form-panel"><p class="eyebrow">Academic programs</p><h1>{{ page_title }}</h1><p class="form-intro">Add a course to make it available when registering students.</p><form method="post">{% csrf_token %}{{ form|crispy }}<div class="form-actions"><button class="button button-primary" type="submit">Save course</button><a class="button button-light" href="{% url 'course_list' %}">Cancel</a></div></form></section>
+<section class="form-panel"><p class="eyebrow">Academic programs</p><h1>{{ page_title }}</h1><p class="form-intro">{% if course %}Update the course name. Students assigned to this course will be updated too.{% else %}Add a course to make it available when registering students.{% endif %}</p><form method="post">{% csrf_token %}{{ form|crispy }}<div class="form-actions"><button class="button button-primary" type="submit">Save course</button><a class="button button-light" href="{% url 'course_list' %}">Cancel</a></div></form></section>
 {% endblock %}

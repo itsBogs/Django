@@ -135,3 +135,35 @@ def course_create(request):
         form = CourseForm()
     return render(request, 'students/course_form.html', {'form': form, 'page_title': 'Add course'})
 
+
+def course_update(request, pk):
+    course = get_object_or_404(Course, pk=pk)
+    if request.method == 'POST':
+        form = CourseForm(request.POST, instance=course)
+        if form.is_valid():
+            old_name = course.name
+            updated_course = form.save()
+            if old_name != updated_course.name:
+                Student.objects.filter(course=old_name).update(course=updated_course.name)
+            return redirect('course_list')
+    else:
+        form = CourseForm(instance=course)
+    return render(request, 'students/course_form.html', {
+        'form': form, 'page_title': 'Edit course', 'course': course,
+    })
+
+
+def course_delete(request, pk):
+    course = get_object_or_404(Course, pk=pk)
+    student_count = Student.objects.filter(course=course.name).count()
+    error = ''
+    if request.method == 'POST':
+        if student_count:
+            error = 'This course cannot be deleted while students are assigned to it. Reassign those students first.'
+        else:
+            course.delete()
+            return redirect('course_list')
+    return render(request, 'students/course_confirm_delete.html', {
+        'course': course, 'student_count': student_count, 'error': error,
+    })
+

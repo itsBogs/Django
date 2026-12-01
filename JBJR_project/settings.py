@@ -22,9 +22,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-SECRET_KEY = os.environ.get('SECRET_KEY', '')
-
 DEBUG = os.environ.get('DEBUG', 'True').strip().lower() in {'true', '1', 'yes'}
+SECRET_KEY = os.environ.get('SECRET_KEY') or (
+    'django-insecure-local-development-only-key-not-for-production'
+    if DEBUG else ''
+)
 
 RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
 ALLOWED_HOSTS = [
