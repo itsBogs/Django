@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: jbjr-django
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn JBJR_project.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jbjr-postgres
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.14.3"
+
+databases:
+  - name: jbjr-postgres
+    plan: free
