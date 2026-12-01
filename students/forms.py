@@ -78,9 +78,28 @@ class StudentForm(forms.ModelForm):
 
 
 class TeacherForm(forms.ModelForm):
+    department = forms.ChoiceField(label='Department')
+
     class Meta:
         model = Teacher
         fields = ['first_name', 'middle_name', 'last_name', 'department', 'email', 'year_level_taught']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        course_names = list(Course.objects.order_by('name').values_list('name', flat=True))
+        course_names += list(
+            Student.objects.order_by('course').values_list('course', flat=True).distinct()
+        )
+        existing_departments = list(
+            Teacher.objects.exclude(department='')
+            .order_by('department')
+            .values_list('department', flat=True)
+            .distinct()
+        )
+        departments = sorted(set(course_names + existing_departments), key=str.casefold)
+        self.fields['department'].choices = [('', 'Select a department or course')] + [
+            (name, name) for name in departments
+        ]
 
     def clean_first_name(self):
         first_name = self.cleaned_data['first_name'].strip()
