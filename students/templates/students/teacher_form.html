@@ -1,0 +1,5 @@
+{% extends 'students/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}{{ page_title }} | PSU Student Management{% endblock %}
+{% block breadcrumb %}{{ page_title }}{% endblock %}
+{% block content %}<section class="form-panel"><p class="eyebrow">Teacher directory</p><h1>{{ page_title }}</h1><p class="form-intro">Enter the teacher's information below.</p><form method="post">{% csrf_token %}<div class="mb-3"><label class="form-label" for="teacher-id-preview">Teacher ID</label><input class="form-control" id="teacher-id-preview" type="text" value="{{ teacher_id_preview }}" readonly><div class="form-text">This ID is assigned automatically when you save.</div></div>{{ form|crispy }}<div class="form-actions"><button class="button button-primary" type="submit">Save teacher</button><a class="button button-light" href="{% url 'teacher_list' %}">Cancel</a></div></form></section>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'students/base.html' %}
+{% block title %}Delete teacher | PSU{% endblock %}
+{% block breadcrumb %}Delete teacher{% endblock %}
+{% block content %}<section class="form-panel"><p class="eyebrow">Teacher directory</p><h1>Delete teacher</h1><p class="form-intro">Are you sure you want to delete <strong>{{ teacher.name }}</strong>?</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-primary" type="submit">Delete teacher</button><a class="button button-light" href="{% url 'teacher_list' %}">Cancel</a></div></form></section>{% endblock %}

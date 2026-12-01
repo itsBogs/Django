@@ -1,0 +1,21 @@
+{% extends 'students/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}{{ page_title }} | PSU Student Management{% endblock %}
+{% block breadcrumb %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <p class="eyebrow">Student directory</p>
+    <h1>{{ page_title }}</h1>
+    {% if page_title == 'Add student' %}<p class="form-intro">Enter the student's information. A student ID will be generated automatically when saved.</p>{% else %}<p class="form-intro">Update the student's information below.</p>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label" for="student-id-preview">Student ID</label>
+            <input class="form-control" id="student-id-preview" type="text" value="{{ student_id_preview }}" readonly>
+            <div class="form-text">This ID is assigned automatically when you save.</div>
+        </div>
+        {{ form|crispy }}
+        <div class="form-actions"><button class="button button-primary" type="submit">Save student</button><a class="button button-light" href="{% url 'student_list' %}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

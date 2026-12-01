@@ -1,0 +1,11 @@
+{% extends 'students/base.html' %}
+{% block title %}Delete student | PSU Student Management{% endblock %}
+{% block breadcrumb %}Delete student{% endblock %}
+{% block content %}
+<section class="form-panel">
+    <p class="eyebrow">Student directory</p>
+    <h1>Delete student</h1>
+    <p class="form-intro">Are you sure you want to delete <strong>{{ student.student_id }} — {{ student.name }}</strong>?</p>
+    <form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-primary" type="submit" style="background:#b84040;box-shadow:none">Delete student</button><a class="button button-light" href="{% url 'student_list' %}">Cancel</a></div></form>
+</section>
+{% endblock %}
