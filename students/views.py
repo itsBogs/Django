@@ -117,6 +117,17 @@ def teacher_delete(request, pk):
 
 
 def course_list(request):
+    # Student.course is currently a text field, so older records can contain
+    # course names that do not yet have a Course row and therefore have no pk
+    # for the Edit/Delete actions. Register those names before rendering.
+    student_course_names = (
+        Student.objects.exclude(course='')
+        .values_list('course', flat=True)
+        .distinct()
+    )
+    for name in student_course_names:
+        Course.objects.get_or_create(name=name)
+
     courses = Course.objects.order_by('name')
     course_rows = [
         {'course': course, 'student_count': Student.objects.filter(course=course.name).count()}
