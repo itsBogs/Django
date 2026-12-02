@@ -98,7 +98,7 @@ WSGI_APPLICATION = 'JBJR_project.wsgi.application'
 
 local_db_name = os.environ.get('DB_NAME', 'jbjr_student_db')
 local_db_user = os.environ.get('DB_USER', 'jbjr_user')
-local_db_password = os.environ.get('DB_PASSWORD', '')
+local_db_password = os.environ.get('DB_PASSWORD', 'admin123')
 local_db_host = os.environ.get('DB_HOST', 'localhost')
 local_db_port = os.environ.get('DB_PORT', '5432')
 local_database_url = (

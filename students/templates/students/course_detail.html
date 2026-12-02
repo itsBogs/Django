@@ -1,0 +1,10 @@
+{% extends 'students/base.html' %}
+{% block title %}{{ course.name }} | PSU Student Management{% endblock %}
+{% block breadcrumb %}<a href="{% url 'course_list' %}">Courses</a> / {{ course.name }}{% endblock %}
+{% block content %}
+<div class="heading"><div><p class="eyebrow">Course roster</p><h1>{{ course.name }}</h1><p class="subtitle">Students and teachers associated with this course.</p></div><a class="button button-light" href="{% url 'course_list' %}">Back to courses</a></div>
+
+<section class="panel" style="margin-bottom:20px"><div class="panel-head"><div><h2 class="panel-title">Students</h2><p class="caption">{{ students|length }} student{{ students|length|pluralize }} enrolled</p></div></div><div class="scroll"><table><thead><tr><th>Student ID</th><th>Name</th><th>Year level</th><th>Email</th></tr></thead><tbody>{% for student in students %}<tr><td>{{ student.student_id }}</td><td><div class="student"><span class="student-avatar">{{ student.name|slice:":1"|upper }}</span><span class="student-name">{{ student.name }}</span></div></td><td>{{ student.year_level }}</td><td>{{ student.email }}</td></tr>{% empty %}<tr><td class="empty" colspan="4">No students are currently enrolled in this course.</td></tr>{% endfor %}</tbody></table></div></section>
+
+<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Teachers</h2><p class="caption">{{ teachers|length }} teacher{{ teachers|length|pluralize }} assigned to this course</p></div></div><div class="scroll"><table><thead><tr><th>Teacher ID</th><th>Name</th><th>Year level taught</th><th>Email</th></tr></thead><tbody>{% for teacher in teachers %}<tr><td>{{ teacher.teacher_id }}</td><td><div class="student"><span class="student-avatar">{{ teacher.name|slice:":1"|upper }}</span><span class="student-name">{{ teacher.name }}</span></div></td><td>{{ teacher.get_year_level_taught_display }}</td><td>{{ teacher.email }}</td></tr>{% empty %}<tr><td class="empty" colspan="4">No teachers are assigned to this course.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

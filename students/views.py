@@ -130,10 +130,25 @@ def course_list(request):
 
     courses = Course.objects.order_by('name')
     course_rows = [
-        {'course': course, 'student_count': Student.objects.filter(course=course.name).count()}
+        {
+            'course': course,
+            'student_count': Student.objects.filter(course=course.name).count(),
+            'teacher_count': Teacher.objects.filter(department=course.name).count(),
+        }
         for course in courses
     ]
     return render(request, 'students/course_list.html', {'course_rows': course_rows})
+
+
+def course_detail(request, pk):
+    course = get_object_or_404(Course, pk=pk)
+    students = Student.objects.filter(course=course.name).order_by('last_name', 'first_name')
+    # Teacher.department is the existing field used to associate teachers with
+    # a course. Keep this roster separate from the student roster.
+    teachers = Teacher.objects.filter(department=course.name).order_by('last_name', 'first_name')
+    return render(request, 'students/course_detail.html', {
+        'course': course, 'students': students, 'teachers': teachers,
+    })
 
 
 def course_create(request):
