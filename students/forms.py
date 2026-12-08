@@ -31,7 +31,7 @@ class StudentForm(forms.ModelForm):
 
     class Meta:
         model = Student
-        fields = ['first_name', 'middle_name', 'last_name', 'sex','age', 'course', 'email', 'year_level']
+        fields = ['first_name', 'middle_name', 'last_name','age', 'course', 'email', 'year_level']    #sex
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
