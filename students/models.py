@@ -9,6 +9,12 @@ class Course(models.Model):
 
 
 class Student(models.Model):
+    SEX_CHOICES = [
+        ('M', 'Male'),
+        ('F', 'Female'),
+    ]
+
+    sex = models.CharField(max_length=1, choices=SEX_CHOICES,blank=True, null=True)
     first_name = models.CharField(max_length=100)
     middle_name = models.CharField(max_length=100, blank=True, null=True)
     last_name = models.CharField(max_length=100)
